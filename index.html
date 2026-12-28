@@ -681,6 +681,24 @@ button,a,input,select{touch-action:manipulation}
 .doc-sheet h3{margin:.2rem 0 1rem;font-size:1.35rem}.doc-sheet ul{margin:0 0 1rem;padding-left:1.2rem;line-height:1.65}
 .doc-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.8rem;cursor:pointer;line-height:1}
 .doc-note{color:#5b6472;font-size:.9rem}.doc-src{font-size:.85rem}.doc-src a{color:#2563eb;font-weight:600}
+
+.doc-sheet{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.doc-head{padding:24px 26px 14px;border-bottom:1px solid #e6eaf2;background:linear-gradient(180deg,#f4f8ff,#fff)}
+.doc-head h3{margin:.15rem 0 .3rem}
+.doc-price{margin:0;color:#2563eb;font-weight:800}
+.doc-body{padding:18px 26px;overflow:auto}
+.doc-group-title{display:flex;align-items:center;gap:.55rem;font-weight:800;margin:0 0 .7rem}
+.doc-badge{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.22rem .55rem;border-radius:999px;color:#fff}
+.doc-badge.must{background:#2563eb}.doc-badge.if{background:#b45309}
+.doc-check{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;gap:.5rem}
+.doc-check li{border:1px solid #e6eaf2;border-radius:12px;background:#fbfcfe}
+.doc-check label{display:flex;gap:.65rem;align-items:flex-start;padding:.65rem .8rem;cursor:pointer;line-height:1.5}
+.doc-check input{margin-top:.28rem;width:17px;height:17px;accent-color:#2563eb;flex:none}
+.doc-check li.done label{color:#8a93a3;text-decoration:line-through}
+.doc-tip{background:#eef6ff;border:1px solid #cfe4ff;border-radius:12px;padding:.75rem .9rem;font-size:.92rem;line-height:1.55;margin-bottom:.9rem}
+.doc-foot{display:flex;gap:.7rem;padding:16px 26px;border-top:1px solid #e6eaf2;background:#fff}
+.doc-foot .btn{flex:1;text-align:center;justify-content:center}
+@media(max-width:560px){.doc-foot{flex-direction:column}.doc-head,.doc-body,.doc-foot{padding-left:18px;padding-right:18px}}
 </style>
 </head>
 <body>
@@ -1136,7 +1154,20 @@ button,a,input,select{touch-action:manipulation}
   <a href="#tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span data-i18n="dockQuote">Quote</span></a>
   <a href="#visit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="dockMap">Map</span></a>
 </nav>
-<div class="doc-modal" id="docModal" hidden><div class="doc-backdrop" id="docBackdrop"></div><div class="doc-sheet" role="dialog" aria-modal="true" aria-labelledby="docTitle"><button type="button" class="doc-close" id="docClose" aria-label="Band karo">×</button><p class="eyebrow">Net cafe aate waqt ye lao</p><h3 id="docTitle"></h3><ul id="docList"></ul><p class="doc-note">Ye aam list hai — case ke hisaab se sarkari daftar kuch aur bhi maang sakta hai. Shaq ho to pehle WhatsApp par pooch lo.</p><p class="doc-src" id="docSrc"></p><a class="btn btn-wa" id="docWa" target="_blank" rel="noopener">WhatsApp par poochho</a></div></div>
+<div class="doc-modal" id="docModal" hidden><div class="doc-backdrop" id="docBackdrop"></div><div class="doc-sheet" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+<button type="button" class="doc-close" id="docClose" aria-label="Band karo">×</button>
+<div class="doc-head"><p class="eyebrow">Documents checklist</p><h3 id="docTitle"></h3><p class="doc-price" id="docPrice"></p></div>
+<div class="doc-body">
+<p class="doc-group-title"><span class="doc-badge must">Zaroori</span> Ye sab lekar aao</p>
+<ul class="doc-check" id="docMust"></ul>
+<div id="docIfWrap"><p class="doc-group-title"><span class="doc-badge if">Agar lage to</span> Case ke hisaab se</p>
+<ul class="doc-check" id="docIf"></ul></div>
+<div class="doc-tip">Original ke saath ek photocopy set bhi lao — kaam jaldi hoga. List par tick karke check kar lo ki sab ready hai.</div>
+<p class="doc-note">Ye aam list hai — case ke hisaab se sarkari daftar kuch aur bhi maang sakta hai. Shaq ho to pehle WhatsApp par pooch lo.</p>
+<p class="doc-src" id="docSrc"></p>
+</div>
+<div class="doc-foot"><button type="button" class="btn btn-ghost" id="docCopy">List copy karo</button><a class="btn btn-wa" id="docWa" target="_blank" rel="noopener">WhatsApp par poochho</a></div>
+</div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -1487,19 +1518,34 @@ function renderTabs(){
 }
 function renderRates(){
   $("rateGrid").innerHTML=SERVICES[activeTab].items.map(function(it){
-    return '<article class="rate" data-doc="'+esc(it[0])+'" tabindex="0" role="button" aria-haspopup="dialog"><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="r-foot"><span class="r-price price">'+esc(it[2])+'</span><span class="r-unit">'+esc(it[3])+'</span></div><span class="doc-hint">Documents dekho →</span></article>';
+    return '<article class="rate" data-doc="'+esc(it[0])+'" data-price="'+esc(it[2])+' '+esc(it[3])+'" tabindex="0" role="button" aria-haspopup="dialog"><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="r-foot"><span class="r-price price">'+esc(it[2])+'</span><span class="r-unit">'+esc(it[3])+'</span></div><span class="doc-hint">Documents dekho →</span></article>';
   }).join("");
   document.querySelectorAll("#rateGrid .rate").forEach(function(c){
-    c.addEventListener("click",function(){openDocs(c.getAttribute("data-doc"));});
-    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDocs(c.getAttribute("data-doc"));}});
+    c.addEventListener("click",function(){openDocs(c.getAttribute("data-doc"),c.getAttribute("data-price"));});
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDocs(c.getAttribute("data-doc"),c.getAttribute("data-price"));}});
   });
 }
-function openDocs(name){
+function docItems(list){return list.map(function(x){return '<li><label><input type="checkbox"><span>'+esc(x)+'</span></label></li>';}).join("");}
+function openDocs(name,price){
   var d=DOCS[name]; if(!d)return;
+  var split=d.url?Math.min(2,d.docs.length):d.docs.length;
+  var must=d.docs.slice(0,split), extra=d.docs.slice(split);
   $("docTitle").textContent=name;
-  $("docList").innerHTML=d.docs.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+  $("docPrice").textContent=price?("Rate: "+price):"";
+  $("docMust").innerHTML=docItems(must);
+  $("docIf").innerHTML=docItems(extra);
+  $("docIfWrap").style.display=extra.length?"":"none";
+  document.querySelectorAll(".doc-check input").forEach(function(cb){
+    cb.addEventListener("change",function(){cb.closest("li").classList.toggle("done",cb.checked);});
+  });
   $("docSrc").innerHTML=d.url?('Official source: <a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.src)+'</a>'):"";
   $("docWa").href=waLink("Namaste, mujhe "+name+" ka kaam karwana hai. Documents confirm kar dijiye.");
+  $("docCopy").onclick=function(){
+    var txt=name+" — documents:
+"+d.docs.map(function(x){return "• "+x;}).join("
+");
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("List copy ho gayi");});
+  };
   $("docModal").hidden=false; $("docClose").focus();
 }
 function closeDocs(){$("docModal").hidden=true;}
