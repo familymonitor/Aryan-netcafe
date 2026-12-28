@@ -675,6 +675,12 @@ button,a,input,select{touch-action:manipulation}
 }
 @media print{.dock,header,.install-bar,.share-studio{display:none!important}body{padding-bottom:0}}
 
+.rate{cursor:pointer}.rate:hover{border-color:#2563eb}.doc-hint{color:#2563eb;font-weight:700;font-size:.85rem;margin-top:.6rem;display:block}
+.doc-modal{position:fixed;inset:0;z-index:90}.doc-backdrop{position:absolute;inset:0;background:rgba(10,15,30,.55);backdrop-filter:blur(3px)}
+.doc-sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:86vh;overflow:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.doc-sheet h3{margin:.2rem 0 1rem;font-size:1.35rem}.doc-sheet ul{margin:0 0 1rem;padding-left:1.2rem;line-height:1.65}
+.doc-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.8rem;cursor:pointer;line-height:1}
+.doc-note{color:#5b6472;font-size:.9rem}.doc-src{font-size:.85rem}.doc-src a{color:#2563eb;font-weight:600}
 </style>
 </head>
 <body>
@@ -1130,6 +1136,7 @@ button,a,input,select{touch-action:manipulation}
   <a href="#tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span data-i18n="dockQuote">Quote</span></a>
   <a href="#visit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="dockMap">Map</span></a>
 </nav>
+<div class="doc-modal" id="docModal" hidden><div class="doc-backdrop" id="docBackdrop"></div><div class="doc-sheet" role="dialog" aria-modal="true" aria-labelledby="docTitle"><button type="button" class="doc-close" id="docClose" aria-label="Band karo">×</button><p class="eyebrow">Net cafe aate waqt ye lao</p><h3 id="docTitle"></h3><ul id="docList"></ul><p class="doc-note">Ye aam list hai — case ke hisaab se sarkari daftar kuch aur bhi maang sakta hai. Shaq ho to pehle WhatsApp par pooch lo.</p><p class="doc-src" id="docSrc"></p><a class="btn btn-wa" id="docWa" target="_blank" rel="noopener">WhatsApp par poochho</a></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -1206,6 +1213,7 @@ forms:{label:"Forms & Desk",items:[
 ["Walk-In Internet & PC Use","Quick browsing, email, downloads, uploads & print-ready access.","₹30","/ hr"],
 ["Gazetted Officer Service Assistance","Guidance, document checklist & clean application printout prep.","Ask counter",""]]}
 };
+var DOCS={"PAN Card (New / Correction / Link)": {"docs": ["Aadhaar card (name, DOB sahi ho)", "Aadhaar se linked mobile number (OTP ke liye)", "Correction hai to purana PAN card", "DOB proof agar Aadhaar mein poori date nahi: 10th marksheet / birth certificate / driving licence", "2 passport photo (physical card ke liye, agar maange)"], "src": "Income Tax Department", "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/instant-e-pan"}, "Aadhaar Services & PVC Order": {"docs": ["Aadhaar card / number", "Aadhaar se linked mobile (OTP)", "Address update: naya address proof — light bill (3 mahine ke andar), ration card, voter ID, bank passbook ya rent agreement", "PVC order: sirf Aadhaar number + linked mobile"], "src": "UIDAI", "url": "https://uidai.gov.in/en/updating-data-on-aadhaar"}, "Caste / Domicile / Income Certificate": {"docs": ["Aadhaar card + photo", "Ration card", "School leaving certificate (LC/TC) — apna aur pita ka", "Address proof: light bill / voter ID / ration card", "Caste: pita/rishtedaar ka caste certificate, purana record (7/12, kotwal book) agar hai", "Income: Talathi income proof / salary slip / Form 16", "Domicile: janm ya lambe samay se Maharashtra mein rehne ka proof (LC, ration card, light bill)"], "src": "Aaple Sarkar, Maharashtra", "url": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees,%20Procedure,%20Checklist_Caste%20Certificate.pdf"}, "Passport Application & Slot": {"docs": ["Aadhaar card (e-Aadhaar QR wala)", "DOB proof: birth certificate ya 10th passing certificate (Aadhaar DOB proof nahi hai)", "Present address proof apne naam par: light bill, bank passbook, voter ID, rent agreement", "10th/12th/degree certificate (Non-ECR ke liye)", "Renewal hai to purana passport", "Original + 1 self-attested photocopy set PSK par le jana"], "src": "Passport Seva, Govt of India", "url": "https://www.passportindia.gov.in/psp/ListDOB"}, "Voter ID & Ration Card": {"docs": ["Voter ID: passport size photo (white background)", "Age proof: 10th marksheet / birth certificate / Aadhaar", "Address proof: Aadhaar, light bill, ration card, bank passbook (apne ya maa-baap/pati-patni ke naam)", "Ration card: sab family members ke Aadhaar + photo", "Ration: address proof, income certificate, bank details (account + IFSC)", "Rent par ho to rent agreement + owner NOC", "Naam dusre ration card mein hai to naam hatane ka proof"], "src": "Election Commission of India", "url": "https://voters.eci.gov.in/guidelines/Form-6_en.pdf"}, "E-Shram · PF · Rozgar Nondni": {"docs": ["E-Shram: Aadhaar number + Aadhaar-linked mobile", "E-Shram: bank account number + IFSC", "PF: UAN number, Aadhaar, PAN", "PF: bank account (Aadhaar se seeded), linked mobile", "Rozgar Nondni: Aadhaar, education certificates, photo"], "src": "e-Shram, Govt of India", "url": "https://eshram.gov.in/e-shram-objectives"}, "Govt & Competitive Exam Forms": {"docs": ["Aadhaar card", "10th, 12th aur degree marksheets", "Caste certificate (category hai to), domicile, non-creamy layer (OBC/SEBC/VJNT)", "Passport photo + signature (soft copy bhi chalegi, resize hum kar denge)", "Mobile number + email jo chalu ho", "Purana form/registration number agar pehle bhara hai"], "src": null, "url": null}, "School & Scholarship Forms": {"docs": ["Aadhaar card", "Caste certificate", "Income certificate / non-creamy layer", "Pichhle saal ki marksheet (10th/12th/last exam)", "Leaving certificate (LC)", "Ration card", "College bonafide / fee receipt", "Gap hai to gap certificate, professional course hai to caste validity"], "src": "MahaDBT, Maharashtra", "url": "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51AFD83FFC8C5199983E26D3BE9645241F26E1947ED73B2823D"}, "B&W Xerox & Printout (A4)": {"docs": ["Original document ya PDF/photo WhatsApp par", "Kitni copy chahiye, ye bata do"], "src": null, "url": null}, "Full Colour Printout (A4)": {"docs": ["Original document ya PDF/photo WhatsApp par", "Kitni copy chahiye, ye bata do"], "src": null, "url": null}, "A3 Large Format Print": {"docs": ["Original ya PDF file", "Size confirm karne ke liye chart/layout saath lao"], "src": null, "url": null}, "Document Scanning (PDF / JPG)": {"docs": ["Original documents", "PDF ya JPG, jo chahiye bata do — WhatsApp par bhej denge"], "src": null, "url": null}, "Hot Lamination (ID / A4)": {"docs": ["Jo card/document laminate karna hai, wahi lao"], "src": null, "url": null}, "Spiral Binding & Gazetted Copy Prep": {"docs": ["Printed pages sahi order mein", "Gazetted copy ke liye original + photocopy dono lao"], "src": null, "url": null}, "Railway Ticket Booking": {"docs": ["Sab passengers ke poore naam, umar, gender", "Kahan se kahan, date aur train/class pasand", "Mobile number"], "src": null, "url": null}, "Flight Ticket Booking": {"docs": ["Sab passengers ke naam bilkul ID jaise (Aadhaar/passport)", "International hai to passport", "Date aur city, mobile number"], "src": null, "url": null}, "Electricity Bill Payment": {"docs": ["Purana light bill ya consumer number", "Mobile number receipt ke liye"], "src": null, "url": null}, "Money Transfer (DMT)": {"docs": ["Jisko bhejna hai uska bank account number + IFSC", "Receiver ka naam aur mobile number", "Apna mobile number"], "src": null, "url": null}, "Mobile & DTH Recharge": {"docs": ["Mobile / DTH number aur operator ka naam"], "src": null, "url": null}, "Vehicle Insurance (Bike / Car)": {"docs": ["RC book", "Purani policy (hai to)", "Owner ka Aadhaar / PAN"], "src": null, "url": null}, "Photo & Signature Resizing": {"docs": ["Photo soft copy ya printed photo", "Signature safed kagaz par karke lao ya photo bhejo", "Form mein kitna size/KB manga hai, screenshot ho to bhej do"], "src": null, "url": null}, "English / Marathi Typing & Resume": {"docs": ["Jo likhwana hai uski details / purana resume", "Photo (resume ke liye, optional)"], "src": null, "url": null}, "Walk-In Internet & PC Use": {"docs": ["Kuch nahi — bas aa jao", "Login wala kaam hai to apna password khud dalna, kisi ko mat batao"], "src": null, "url": null}, "Gazetted Officer Service Assistance": {"docs": ["Original document + photocopy set", "Aadhaar card"], "src": null, "url": null}};
 var FORM_CARDS=[
 ["Scholarship","MahaDBT Post-Matric Forms","Fresh aur renewal — dono mein madad. Current last date WhatsApp par pooch lo.","P-04"],
 ["Govt ID","PAN–Aadhaar Link & Update","Status check karke sahi step bata denge, bina confusion ke.","S-01"],
@@ -1479,9 +1487,25 @@ function renderTabs(){
 }
 function renderRates(){
   $("rateGrid").innerHTML=SERVICES[activeTab].items.map(function(it){
-    return '<article class="rate"><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="r-foot"><span class="r-price price">'+esc(it[2])+'</span><span class="r-unit">'+esc(it[3])+'</span></div></article>';
+    return '<article class="rate" data-doc="'+esc(it[0])+'" tabindex="0" role="button" aria-haspopup="dialog"><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="r-foot"><span class="r-price price">'+esc(it[2])+'</span><span class="r-unit">'+esc(it[3])+'</span></div><span class="doc-hint">Documents dekho →</span></article>';
   }).join("");
+  document.querySelectorAll("#rateGrid .rate").forEach(function(c){
+    c.addEventListener("click",function(){openDocs(c.getAttribute("data-doc"));});
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDocs(c.getAttribute("data-doc"));}});
+  });
 }
+function openDocs(name){
+  var d=DOCS[name]; if(!d)return;
+  $("docTitle").textContent=name;
+  $("docList").innerHTML=d.docs.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+  $("docSrc").innerHTML=d.url?('Official source: <a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.src)+'</a>'):"";
+  $("docWa").href=waLink("Namaste, mujhe "+name+" ka kaam karwana hai. Documents confirm kar dijiye.");
+  $("docModal").hidden=false; $("docClose").focus();
+}
+function closeDocs(){$("docModal").hidden=true;}
+$("docClose").addEventListener("click",closeDocs);
+$("docBackdrop").addEventListener("click",closeDocs);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDocs();});
 
 /* ---------- search ---------- */
 var searchInput=$("searchInput"),searchResults=$("searchResults"),searchHits=[],activeHit=-1;
