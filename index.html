@@ -1541,9 +1541,7 @@ function openDocs(name,price){
   $("docSrc").innerHTML=d.url?('Official source: <a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.src)+'</a>'):"";
   $("docWa").href=waLink("Namaste, mujhe "+name+" ka kaam karwana hai. Documents confirm kar dijiye.");
   $("docCopy").onclick=function(){
-    var txt=name+" — documents:
-"+d.docs.map(function(x){return "• "+x;}).join("
-");
+    var txt=name+" — documents:"+String.fromCharCode(10)+d.docs.map(function(x){return "- "+x;}).join(String.fromCharCode(10));
     if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("List copy ho gayi");});
   };
   $("docModal").hidden=false; $("docClose").focus();
