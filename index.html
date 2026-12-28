@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Aryan Net Cafe (आर्यन नेट कैफे) — Khadgaon, Nagpur | PAN, Aadhaar, Xerox, Print &amp; CSC</title>
-<meta name="description" content="Aryan Net Cafe on Khadgaon Rd, Kalambi, Nagpur 441501 (next to Shree Krishna Polyclinic). PAN card, Aadhaar, Caste/Income/Domicile certificates, Xerox from ₹3/side, colour print, lamination, IRCTC tickets, bills, exam forms &amp; photo resizer. Open daily 9 AM–9 PM." />
+<meta name="description" content="Aryan Net Cafe on Khadgaon Rd, Kalambi, Nagpur 441501 (next to Shree Krishna Polyclinic). PAN card, Aadhaar, Caste/Income/Domicile certificates, Xerox from ₹3/side, colour print, lamination, IRCTC tickets, bills, exam forms. Open daily 9 AM–9 PM." />
 <meta property="og:title" content="Aryan Net Cafe — PAN, Aadhaar, Xerox, sab kaam ek hi jagah | Khadgaon, Nagpur" />
 <meta property="og:description" content="PAN, Aadhaar, Govt certificates, Xerox ₹3/side, colour print, lamination, IRCTC tickets, bills &amp; exam forms. Open daily 9 AM–9 PM, next to Shree Krishna Polyclinic, Khadgaon Rd, Nagpur. Call/WhatsApp +91 93562 63841." />
 <meta property="og:type" content="website" />
@@ -251,7 +251,7 @@ nav.main a.active{background:var(--peacock);color:#fff;box-shadow:0 8px 18px -10
 
 /* tools */
 .tools-band{background:#eef3ff;border-block:1px solid var(--line)}
-.tool-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(22px,3.5vw,36px);margin-top:44px;align-items:start}
+.tool-grid{display:grid;grid-template-columns:minmax(0,820px);justify-content:center;margin-top:44px;align-items:start}
 .tool-card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3.5vw,34px)}
 .tool-card h3{font-size:1.28rem;margin-bottom:7px}
 .tool-card .sub{color:var(--muted);font-size:.95rem;margin-bottom:20px}
@@ -876,8 +876,8 @@ button,a,input,select{touch-action:manipulation}
 <section id="tools" class="tools-band">
   <div class="wrap">
     <p class="eyebrow" data-i18n="toolsEyebrow">Phone par hi kaam</p>
-    <h2 class="sec-title" data-i18n="toolsTitle">Print quote aur photo resize — bina upload kiye.</h2>
-    <p class="sec-sub" data-i18n="toolsSub">Dono tool poori tarah tumhare phone par chalte hain. PDF ya photo kahin upload nahi hota.</p>
+    <h2 class="sec-title" data-i18n="toolsTitle">Print quote — bina upload kiye.</h2>
+    <p class="sec-sub" data-i18n="toolsSub">Ye tool poori tarah tumhare phone par chalta hai. PDF kahin upload nahi hota.</p>
     <div class="tool-grid">
       <!-- Quote -->
       <article class="tool-card reveal">
@@ -937,37 +937,7 @@ button,a,input,select{touch-action:manipulation}
       </article>
 
       <!-- Resizer -->
-      <article class="tool-card reveal">
-        <h3 data-i18n="resizeTitle">Passport photo &amp; signature resizer</h3>
-        <p class="sub" data-i18n="resizeSub">Exam form ke liye photo/signature sahi size aur KB mein — phone par hi, EXIF location hat jati hai.</p>
-        <div class="field" style="margin-top:0"><span class="flabel" data-i18n="presetLabel">1. Form ka size chuno</span>
-          <div class="presets" id="presets">
-            <button type="button" data-preset="passport" aria-pressed="true">Passport Photo<small>413×531 · ≤50 KB</small></button>
-            <button type="button" data-preset="govt" aria-pressed="false">Govt Form Photo<small>200×230 · ≤50 KB</small></button>
-            <button type="button" data-preset="sign" aria-pressed="false">Signature<small>140×60 · ≤20 KB</small></button>
-          </div>
-        </div>
-        <div class="field"><span class="flabel" data-i18n="pickLabel">2. Photo ya signature chuno</span>
-          <button type="button" class="drop" id="imgDrop"><b data-i18n="pickTitle">Photo chuno (JPG / PNG)</b><small data-i18n="pickSub">Phone par hi process hoga · upload nahi</small></button>
-          <input type="file" id="imgInput" accept="image/jpeg,image/png" hidden />
-        </div>
-        <div class="field"><label for="kbRange" data-i18n="kbLabel">3. Max file size</label>
-          <div class="range-row"><input type="range" id="kbRange" min="10" max="100" step="5" value="50" /><span class="range-val" id="kbVal">≤ 50 KB</span></div>
-        </div>
-        <label class="checkline"><input type="checkbox" id="bwBoost" /><span data-i18n="bwBoost">Signature saaf karo (kala-safed contrast badhao)</span></label>
-        <div class="preview-box" id="previewBox">
-          <span id="previewEmpty" data-i18n="previewEmpty">Photo chunte hi ready-to-upload preview yahan dikhega.</span>
-          <img id="previewImg" alt="Resized photo preview" hidden />
-          <div class="preview-meta" id="previewMeta" hidden><span id="dimOut">—</span><span id="sizeOut">—</span></div>
-        </div>
-        <p class="err" id="imgErr" role="alert"></p>
-        <div class="tool-actions">
-          <button type="button" class="btn btn-peacock" id="dlBtn" disabled style="opacity:.45" data-i18n="download">Ready JPG download karo</button>
-        </div>
-        <div class="tool-actions">
-          <a class="btn btn-ghost" href="https://wa.me/919356263841?text=Namaste%2C%20mujhe%20passport%20photo%20ki%208%20printed%20copies%20chahiye%20(%E2%82%B960%20est.)." target="_blank" rel="noopener" data-i18n="order8">8 printed copies order karo (₹60 est.)</a>
-        </div>
-      </article>
+      
     </div>
   </div>
 </section>
@@ -1665,7 +1635,8 @@ $("pdfInput").addEventListener("change",function(){
   reader.readAsArrayBuffer(f);
 });
 
-/* ---------- photo resizer ---------- */
+/* ---------- photo resizer (removed) ---------- */
+if(document.getElementById("presets")){
 var PRESETS={passport:{w:413,h:531,kb:50},govt:{w:200,h:230,kb:50},sign:{w:140,h:60,kb:20}};
 var preset="passport",loadedImg=null,lastUrl=null;
 $("presets").querySelectorAll("button").forEach(function(b){
@@ -1729,6 +1700,7 @@ $("dlBtn").addEventListener("click",function(){
   toast("Photo download ho gaya");
 });
 
+}
 /* ---------- token (in-memory only) ---------- */
 var tokens={};
 var tokSelect=$("tokService");
