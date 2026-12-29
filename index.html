@@ -741,13 +741,8 @@ button,a,input,select{touch-action:manipulation}
 .doc-video-col{flex:0 0 270px;position:relative;background:#05070d}
 .doc-video-col video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .doc-video-cap{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;font-weight:700;font-size:.92rem;text-shadow:0 1px 8px rgba(0,0,0,.7);display:flex;align-items:center;gap:.5rem}
-.doc-wave{display:inline-flex;gap:3px;align-items:flex-end;height:16px}
-.doc-wave i{width:3px;background:#5aaaff;border-radius:2px;animation:docwave 1s ease-in-out infinite}
-.doc-wave i:nth-child(2){animation-delay:.15s}.doc-wave i:nth-child(3){animation-delay:.3s}.doc-wave i:nth-child(4){animation-delay:.45s}
-@keyframes docwave{0%,100%{height:5px}50%{height:16px}}
 .doc-main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 .doc-check li.speaking{border-color:#2563eb;background:#eef6ff;box-shadow:0 0 0 2px rgba(37,99,235,.25)}
-.doc-voice-btn{position:absolute;top:12px;left:12px;z-index:2;border:0;border-radius:999px;background:rgba(5,7,13,.65);color:#fff;font-weight:700;padding:.45rem .85rem;cursor:pointer;backdrop-filter:blur(6px)}
 @media(max-width:700px){.doc-layout{flex-direction:column}.doc-video-col{flex:0 0 210px}.doc-sheet{max-height:92vh}}
 
 
@@ -757,10 +752,7 @@ button,a,input,select{touch-action:manipulation}
 .doc-video-col{flex:0 0 300px;background:none;position:static}
 .doc-video-frame{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#05070d;box-shadow:0 18px 40px -18px rgba(5,7,13,.45)}
 .doc-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.doc-video-pill{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.92);color:#111;font-size:.78rem;font-weight:700;padding:.28rem .7rem;border-radius:999px}
-.doc-voice-btn{top:12px;left:auto;right:12px;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .doc-video-cap{left:10px;right:10px;bottom:10px;background:linear-gradient(90deg,#0b4fd6,#1e7bff);border-radius:14px;padding:.55rem .7rem;font-size:.82rem;line-height:1.35}
-.doc-cap-play{background:#fff;color:#0b4fd6;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex:none}
 .doc-head{padding:2px 0 0;border-bottom:0;background:none}
 .doc-head-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .doc-head .eyebrow{color:#2563eb;letter-spacing:.18em;font-size:.78rem;text-transform:none;margin:0}
@@ -789,8 +781,6 @@ button,a,input,select{touch-action:manipulation}
 .doc-layout{padding:20px 22px 0;gap:22px}
 .doc-video-col{flex:0 0 232px}
 .doc-video-frame{border-radius:18px;box-shadow:0 14px 32px -16px rgba(5,7,13,.5)}
-.doc-video-pill{top:10px;left:10px;font-size:.72rem;padding:.24rem .6rem}
-.doc-voice-btn{top:10px;right:10px;width:34px;height:34px;font-size:.78rem}
 .doc-video-cap{left:8px;right:8px;bottom:8px;border-radius:12px;padding:.45rem .6rem;font-size:.76rem}
 .doc-head .eyebrow{font-size:.7rem}
 .doc-lang{border-radius:10px}.doc-lang button{padding:.26rem .65rem;font-size:.85rem;border-radius:8px}
@@ -829,7 +819,6 @@ button,a,input,select{touch-action:manipulation}
 .doc-video-col{display:flex;flex-direction:column}
 .doc-video-frame{width:100%;border-radius:18px}
 .doc-cap-below{position:static;width:100%;box-sizing:border-box;margin-top:10px;border-radius:18px;background:linear-gradient(135deg,#0b4fd6,#1e7bff);color:#fff;padding:.65rem .75rem;font-size:.82rem;line-height:1.45;font-weight:700;align-items:flex-start;max-height:132px;overflow-y:auto;scrollbar-width:thin;box-shadow:0 14px 32px -18px rgba(11,79,214,.65)}
-.doc-cap-below .doc-cap-play,.doc-cap-below .doc-wave{flex:none;margin-top:.12rem}
 .doc-cap-below #docCapText{flex:1;min-width:0;overflow-wrap:break-word}
 @media(max-width:700px){.doc-video-col{align-items:center}.doc-video-frame{width:min(176px,58vw)}.doc-cap-below{width:min(176px,58vw);margin-top:8px;border-radius:18px;font-size:.78rem;max-height:104px}}
 
@@ -851,8 +840,6 @@ button,a,input,select{touch-action:manipulation}
 #docCapText{transition:opacity .25s ease,transform .25s ease;display:inline-block}
 #docCapText.cap-pop{animation:capPop .35s cubic-bezier(.22,1,.36,1)}
 @keyframes capPop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.doc-voice-btn{transition:transform .2s ease,background .2s ease}
-.doc-voice-btn:active{transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){.doc-sheet,.doc-backdrop,.doc-modal.closing .doc-sheet,.doc-modal.closing .doc-backdrop{animation:none}.doc-check li,#docVideo{transition:none}}
 .wp{position:fixed;right:18px;bottom:18px;z-index:95;width:248px;border-radius:24px;overflow:hidden;background:rgba(5,7,13,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 60px -18px rgba(5,7,13,.55),0 0 0 1px rgba(255,255,255,.14);color:#fff;transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,width .55s cubic-bezier(.22,1,.36,1)}
 .wp.show{transform:none;opacity:1;pointer-events:auto}
@@ -1316,7 +1303,7 @@ button,a,input,select{touch-action:manipulation}
 </nav>
 <div class="doc-modal" id="docModal" hidden><div class="doc-backdrop" id="docBackdrop"></div><div class="doc-sheet" role="dialog" aria-modal="true" aria-labelledby="docTitle">
 <button type="button" class="doc-close" id="docClose" aria-label="Band karo">×</button>
-<div class="doc-layout"><div class="doc-video-col"><div class="doc-video-frame"><video id="docVideo" data-presenter="1" src="#asset-presentervideo" data-asset="presentervideo" poster="#asset-presenterposter" muted loop playsinline preload="metadata"></video><span class="doc-video-pill">● वीडियो</span><button type="button" class="doc-voice-btn" id="docVoiceBtn" aria-label="Awaaz band ya chalu karo">⏸</button></div><div class="doc-video-cap doc-cap-below"><span class="doc-cap-play">▶</span><span class="doc-wave"><i></i><i></i><i></i><i></i></span><span id="docCapText">सुनिए — दस्तावेज़ बता रही हूँ</span></div></div><div class="doc-main">
+<div class="doc-layout"><div class="doc-video-col"><div class="doc-video-frame"><video id="docVideo" data-presenter="1" src="#asset-presentervideo" data-asset="presentervideo" poster="#asset-presenterposter" muted loop playsinline preload="metadata"></video></div><div class="doc-video-cap doc-cap-below"><span id="docCapText">सुनिए — दस्तावेज़ बता रही हूँ</span></div></div><div class="doc-main">
 <div class="doc-head"><div class="doc-head-top"><p class="eyebrow">Documents checklist</p><div class="doc-lang"><button type="button" id="docLangHi" class="active">हिंदी</button><button type="button" id="docLangMr">मराठी</button></div></div><h3 id="docTitle"></h3><p class="doc-price" id="docPrice"></p></div>
 <div class="doc-body">
 <div class="doc-docs">
@@ -1739,26 +1726,26 @@ function docHighlight(){
   }
 }
 docAudio.addEventListener("timeupdate",docHighlight);
-docAudio.addEventListener("ended",function(){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});var v=$("docVideo");if(v)v.pause();$("docVoiceBtn").textContent="▶";});
-(function(){var v=$("docVideo");if(!v)return;v.addEventListener("loadeddata",function(){v.classList.add("ready");});v.addEventListener("timeupdate",function(){var c=docSyncName&&DOCSYNC[docSyncName];if(c&&c.speak)docHighlight();});v.addEventListener("ended",function(){var c=docSyncName&&DOCSYNC[docSyncName];if(c&&c.speak){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});$("docVoiceBtn").textContent="▶";}});})();
+docAudio.addEventListener("ended",function(){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});var v=$("docVideo");if(v)v.pause();});
+(function(){var v=$("docVideo");if(!v)return;v.addEventListener("loadeddata",function(){v.classList.add("ready");});v.addEventListener("timeupdate",function(){var c=docSyncName&&DOCSYNC[docSyncName];if(c&&c.speak)docHighlight();});v.addEventListener("ended",function(){var c=docSyncName&&DOCSYNC[docSyncName];if(c&&c.speak){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});}});})();
 function startDocVoice(name){docLastIdx=-1;docSyncName=name;var _b=document.querySelector(".doc-body");if(_b)_b.scrollTop=0;
   var key=DOCVOICE[name],src=key&&(window.__A||{})[key];
   var v=$("docVideo");
   var cfg=DOCSYNC[name];
   setDocVideo(name);
-  if(cfg&&cfg.speak){docAudio.pause();$("docVoiceBtn").textContent="⏸";return;}
+  if(cfg&&cfg.speak){docAudio.pause();return;}
   if(v){v.muted=true;v.loop=true;var p=v.play();if(p)p.catch(function(){});}
   if(!src)return;
   docAudio.src=src; docAudio.muted=docMuted;
-  $("docVoiceBtn").textContent=docMuted?"🔇":"⏸";
+  
   var p2=docAudio.play(); if(p2)p2.catch(function(){});
 }
 function stopDocVoice(){docAudio.pause();try{docAudio.currentTime=0;}catch(e){}var v=$("docVideo");if(v)v.pause();document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});}
-$("docVoiceBtn").addEventListener("click",function(){
+var _dv=$("docVideo");if(_dv)_dv.addEventListener("click",function(){
   var cfg=docSyncName&&DOCSYNC[docSyncName],v=$("docVideo");
-  if(cfg&&cfg.speak&&v){if(v.paused){v.muted=false;v.play();this.textContent="⏸";}else{v.pause();this.textContent="▶";}return;}
-  if(docAudio.paused&&docAudio.src){docMuted=false;docAudio.muted=false;if(v)v.play();docAudio.play();this.textContent="⏸";}
-  else{docAudio.pause();if(v)v.pause();this.textContent="▶";}
+  if(cfg&&cfg.speak&&v){if(v.paused){v.muted=false;v.play();}else{v.pause();}return;}
+  if(docAudio.paused&&docAudio.src){docMuted=false;docAudio.muted=false;if(v)v.play();docAudio.play();}
+  else{docAudio.pause();if(v)v.pause();}
 });
 function openDocs(name,price){
   var d=DOCS[name]; if(!d)return;
