@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "homepage": {
+    "heroTitle": "",
+    "heroSub": "",
+    "heroVideoUrl": "",
+    "heroPosterUrl": "",
+    "bannerText": "",
+    "bannerImageUrl": "",
+    "bannerOn": false
+  },
+  "photos": {
+    "ownerImageUrl": "",
+    "shopFrontUrl": "",
+    "counterUrl": "",
+    "insideUrl": "",
+    "welcomeVideoUrl": ""
+  },
+  "shop": {
+    "phone": "9356263841",
+    "whatsapp": "9356263841",
+    "timing": "Open daily · 9 AM–9 PM",
+    "address": "Ward No. 2, Khadgaon Rd, Khadgaon, Kalambi, Nagpur, MH 441501"
+  },
+  "theme": {
+    "accent": "#008cff"
+  },
+  "live": {
+    "bheedLevel": "",
+    "waitMins": null,
+    "notice": "",
+    "updatedAt": ""
+  },
+  "deadlines": [],
+  "services": [],
+  "changelog": []
+}
