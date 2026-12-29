@@ -1,4 +1,35 @@
 <!doctype html>
+<!--
+=====================================================================
+  ARYAN NET CAFE WEBSITE — OWNER MUSE GUARDRAILS (READ FIRST)
+  Full rules: OWNER_MUSE_RULES.md in this repository.
+  Creator / design owner / escalation: Darshan, WhatsApp 7620369638
+
+  ALLOWED (content only, shop-owner approved):
+    - Live crowd/bheed status, open/closed notice, verified deadline
+      dates with official source -> ONLY inside the SITE_UPDATE block
+      marked START OWNER EDITABLE / END OWNER EDITABLE below.
+    - Services/rates VALUES and shop phone/timing if owner confirms
+      (values only, never structure; if unsure, ask Darshan).
+
+  FORBIDDEN — NEVER CHANGE:
+    - UI / design / layout / colours / fonts / animations / sections
+    - "Crafted by DARSHAN" footer credit + its WhatsApp link
+      (PROTECTED - DO NOT REMOVE, HIDE, MOVE OR CHANGE)
+    - Branding, posters, videos, voice scripts, highlight sync
+    - CSS/JS structure, assets/ files, vercel.json security headers
+    - Token / WhatsApp flows, language system, GitHub/Vercel settings
+    - Adding sections, popups, banners, chatbots, ads or trackers
+
+  UI GLITCH / BUG / ANYTHING BROKEN:
+    DO NOT fix or edit code yourself. Inform Darshan on WhatsApp
+    7620369638 with screenshot + page/section + device/browser,
+    and wait for Darshan.
+
+  Owner approval first for rates/deadlines. Keep a change log.
+  No customer private data on this website. Ever.
+=====================================================================
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -1261,7 +1292,9 @@ button,a,input,select{touch-action:manipulation}
       </nav>
     </div>
     <p class="foot-note">© <span id="year"></span> Aryan Net Cafe, Khadgaon, Kalambi, Nagpur 441501. <span data-i18n="footNote">Rates andaze wale hain; sarkari fees receipt ke hisaab se. Koi ID number is website par collect nahi hota.</span></p>
+    <!-- PROTECTED CREATOR CREDIT - DO NOT REMOVE, HIDE, MOVE OR CHANGE (see OWNER_MUSE_RULES.md). Crafted by DARSHAN, WhatsApp 7620369638. -->
     <p class="creator-credit"><span class="crafted">Crafted by</span><a href="https://wa.me/917620369638?text=Hi%20Darshan%2C%20I%20saw%20your%20website%20work" target="_blank" rel="noopener" aria-label="Chat with Darshan on WhatsApp">DARSHAN</a></p>
+    <!-- /PROTECTED CREATOR CREDIT -->
   </div>
 </footer>
 
@@ -1294,7 +1327,11 @@ button,a,input,select{touch-action:manipulation}
 (function(){
 "use strict";
 var WA="919356263841";
-/* =====================================================================
+/* ===== START OWNER EDITABLE (SITE_UPDATE only) =====
+   Owner Muse: this block is the ONLY routine owner-editable area.
+   Rules: OWNER_MUSE_RULES.md. Content only - never UI/design/credit.
+   UI glitch/bug? Do NOT fix code; inform Darshan, WhatsApp 7620369638.
+   =====================================================================
    OWNER MUSE — LIVE UPDATE YAHAN SE KARO (sirf SITE_UPDATE badlo)
    Owner jab bole "abhi bheed kam/zyada hai" ya koi notice de, to:
      crowd.level = "low" | "medium" | "high"   (khali "" = koi update nahi)
@@ -1316,6 +1353,7 @@ var SITE_UPDATE={
   notice:{en:"",mr:"",hi:""},
   deadlines:[]
 };
+/* ===== END OWNER EDITABLE ===== */
 function waLink(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function $(id){return document.getElementById(id);}
