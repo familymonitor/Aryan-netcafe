@@ -714,6 +714,39 @@ button,a,input,select{touch-action:manipulation}
 .doc-voice-btn{position:absolute;top:12px;left:12px;z-index:2;border:0;border-radius:999px;background:rgba(5,7,13,.65);color:#fff;font-weight:700;padding:.45rem .85rem;cursor:pointer;backdrop-filter:blur(6px)}
 @media(max-width:700px){.doc-layout{flex-direction:column}.doc-video-col{flex:0 0 210px}.doc-sheet{max-height:92vh}}
 
+
+/* approved speaking popup P4 final */
+.doc-sheet{width:min(980px,95vw);border-radius:28px;max-height:92vh}
+.doc-layout{padding:26px 26px 0;gap:28px}
+.doc-video-col{flex:0 0 300px;background:none;position:static}
+.doc-video-frame{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#05070d;box-shadow:0 18px 40px -18px rgba(5,7,13,.45)}
+.doc-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.doc-video-pill{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.92);color:#111;font-size:.78rem;font-weight:700;padding:.28rem .7rem;border-radius:999px}
+.doc-voice-btn{top:12px;left:auto;right:12px;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.doc-video-cap{left:10px;right:10px;bottom:10px;background:linear-gradient(90deg,#0b4fd6,#1e7bff);border-radius:14px;padding:.55rem .7rem;font-size:.82rem;line-height:1.35}
+.doc-cap-play{background:#fff;color:#0b4fd6;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex:none}
+.doc-head{padding:2px 0 0;border-bottom:0;background:none}
+.doc-head-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.doc-head .eyebrow{color:#2563eb;letter-spacing:.18em;font-size:.78rem;text-transform:none;margin:0}
+.doc-lang{display:flex;border:1px solid #e2e8f2;border-radius:12px;padding:3px;gap:2px}
+.doc-lang button{border:0;background:none;font-weight:700;padding:.32rem .8rem;border-radius:9px;cursor:pointer;color:#333}
+.doc-lang button.active{background:#0a0a0a;color:#fff}
+.doc-head h3{font-size:2rem;line-height:1.15;font-weight:900;margin:.45rem 0 .35rem;padding-bottom:.45rem;border-bottom:2px solid #2563eb;display:inline-block}
+.doc-price{color:#444;font-weight:600}.doc-price b{color:#111}
+.doc-body{padding:14px 0 6px}
+.doc-group-title{margin:.9rem 0 .35rem}
+.doc-badge{background:#0a0a0a!important;color:#fff;border-radius:999px;padding:.3rem .75rem;font-size:.72rem}
+.doc-check{gap:0;margin:0 0 .4rem}
+.doc-check li{border:0;border-bottom:1px solid #edf0f5;border-radius:0;background:none}
+.doc-check label{padding:.72rem .4rem .72rem 1.6rem}
+.doc-check input{appearance:none;-webkit-appearance:none;width:19px;height:19px;border:1.6px solid #c6cedd;border-radius:50%;margin-top:.15rem;cursor:pointer;position:relative;flex:none}
+.doc-check input:checked{background:#2563eb;border-color:#2563eb}
+.doc-check li.speaking{background:#eef6ff;box-shadow:inset 3px 0 0 #2563eb;border-radius:8px}
+.doc-tip{background:#f2f7ff;border:1px solid #dbeafe}
+.doc-foot{padding:14px 0 22px;border-top:0}
+.doc-close{z-index:3}
+@media(max-width:700px){.doc-layout{flex-direction:column;padding:18px 18px 0;gap:16px}.doc-video-col{flex:none}.doc-video-frame{aspect-ratio:3/4;max-height:320px;margin:0 auto;width:min(280px,80vw)}.doc-head h3{font-size:1.55rem}.doc-foot{padding-bottom:18px}}
+
 /* welcome mini player */
 .wp{position:fixed;right:18px;bottom:18px;z-index:95;width:248px;border-radius:24px;overflow:hidden;background:rgba(5,7,13,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 60px -18px rgba(5,7,13,.55),0 0 0 1px rgba(255,255,255,.14);color:#fff;transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,width .55s cubic-bezier(.22,1,.36,1)}
 .wp.show{transform:none;opacity:1;pointer-events:auto}
@@ -1174,12 +1207,12 @@ button,a,input,select{touch-action:manipulation}
 </nav>
 <div class="doc-modal" id="docModal" hidden><div class="doc-backdrop" id="docBackdrop"></div><div class="doc-sheet" role="dialog" aria-modal="true" aria-labelledby="docTitle">
 <button type="button" class="doc-close" id="docClose" aria-label="Band karo">×</button>
-<div class="doc-layout"><div class="doc-video-col"><video id="docVideo" data-presenter="1" src="#asset-presentervideo" data-asset="presentervideo" poster="#asset-presenterposter" muted loop playsinline preload="metadata"></video><button type="button" class="doc-voice-btn" id="docVoiceBtn" aria-label="Awaaz band ya chalu karo">⏸ Awaaz</button><div class="doc-video-cap"><span class="doc-wave"><i></i><i></i><i></i><i></i></span><span>सुनिए — दस्तावेज़ बता रही हूँ</span></div></div><div class="doc-main">
-<div class="doc-head"><p class="eyebrow">Documents checklist</p><h3 id="docTitle"></h3><p class="doc-price" id="docPrice"></p></div>
+<div class="doc-layout"><div class="doc-video-col"><div class="doc-video-frame"><video id="docVideo" data-presenter="1" src="#asset-presentervideo" data-asset="presentervideo" poster="#asset-presenterposter" muted loop playsinline preload="metadata"></video><span class="doc-video-pill">● वीडियो</span><button type="button" class="doc-voice-btn" id="docVoiceBtn" aria-label="Awaaz band ya chalu karo">⏸</button><div class="doc-video-cap"><span class="doc-cap-play">▶</span><span class="doc-wave"><i></i><i></i><i></i><i></i></span><span id="docCapText">सुनिए — दस्तावेज़ बता रही हूँ</span></div></div></div><div class="doc-main">
+<div class="doc-head"><div class="doc-head-top"><p class="eyebrow">Documents checklist</p><div class="doc-lang"><button type="button" id="docLangHi" class="active">हिंदी</button><button type="button" id="docLangMr">मराठी</button></div></div><h3 id="docTitle"></h3><p class="doc-price" id="docPrice"></p></div>
 <div class="doc-body">
-<p class="doc-group-title"><span class="doc-badge must">Zaroori</span> Ye sab lekar aao</p>
+<p class="doc-group-title"><span class="doc-badge must">ZAROORI</span> <span id="docMustTitle">Ye sab lekar aao</span></p>
 <ul class="doc-check" id="docMust"></ul>
-<div id="docIfWrap"><p class="doc-group-title"><span class="doc-badge if">Agar lage to</span> Case ke hisaab se</p>
+<div id="docIfWrap"><p class="doc-group-title"><span class="doc-badge if">AGAR LAGE TO</span> <span id="docIfTitle">Case ke hisaab se</span></p>
 <ul class="doc-check" id="docIf"></ul></div>
 <div class="doc-tip">Original ke saath ek photocopy set bhi lao — kaam jaldi hoga. List par tick karke check kar lo ki sab ready hai.</div>
 <p class="doc-note">Ye aam list hai — case ke hisaab se sarkari daftar kuch aur bhi maang sakta hai. Shaq ho to pehle WhatsApp par pooch lo.</p>
@@ -1556,20 +1589,20 @@ function docHighlight(){
   rows.forEach(function(li,i){li.classList.toggle("speaking",i===idx&&!docAudio.paused);});
 }
 docAudio.addEventListener("timeupdate",docHighlight);
-docAudio.addEventListener("ended",function(){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});var v=$("docVideo");if(v)v.pause();$("docVoiceBtn").textContent="▶ Awaaz";});
+docAudio.addEventListener("ended",function(){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});var v=$("docVideo");if(v)v.pause();$("docVoiceBtn").textContent="▶";});
 function startDocVoice(name){
   var key=DOCVOICE[name],src=key&&(window.__A||{})[key];
   var v=$("docVideo");
   if(v){v.muted=true;var p=v.play();if(p)p.catch(function(){});}
   if(!src)return;
   docAudio.src=src; docAudio.muted=docMuted;
-  $("docVoiceBtn").textContent=docMuted?"🔇 Awaaz":"⏸ Awaaz";
+  $("docVoiceBtn").textContent=docMuted?"🔇":"⏸";
   var p2=docAudio.play(); if(p2)p2.catch(function(){});
 }
 function stopDocVoice(){docAudio.pause();try{docAudio.currentTime=0;}catch(e){}var v=$("docVideo");if(v)v.pause();document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});}
 $("docVoiceBtn").addEventListener("click",function(){
-  if(docAudio.paused&&docAudio.src){docMuted=false;docAudio.muted=false;var v=$("docVideo");if(v)v.play();docAudio.play();this.textContent="⏸ Awaaz";}
-  else{docAudio.pause();var v2=$("docVideo");if(v2)v2.pause();this.textContent="▶ Awaaz";}
+  if(docAudio.paused&&docAudio.src){docMuted=false;docAudio.muted=false;var v=$("docVideo");if(v)v.play();docAudio.play();this.textContent="⏸";}
+  else{docAudio.pause();var v2=$("docVideo");if(v2)v2.pause();this.textContent="▶";}
 });
 function openDocs(name,price){
   var d=DOCS[name]; if(!d)return;
@@ -1589,9 +1622,12 @@ function openDocs(name,price){
     var txt=name+" — documents:"+String.fromCharCode(10)+d.docs.map(function(x){return "- "+x;}).join(String.fromCharCode(10));
     if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("List copy ho gayi");});
   };
+  $("docCapText").textContent="सुनिए — दस्तावेज़ बता रही हूँ";
   $("docModal").hidden=false; $("docClose").focus(); startDocVoice(name);
 }
 function closeDocs(){$("docModal").hidden=true;stopDocVoice();}
+$("docLangHi").addEventListener("click",function(){this.classList.add("active");$("docLangMr").classList.remove("active");$("docMustTitle").textContent="Ye sab lekar aao";$("docIfTitle").textContent="Case ke hisaab se";$("docCapText").textContent="सुनिए — दस्तावेज़ बता रही हूँ";});
+$("docLangMr").addEventListener("click",function(){this.classList.add("active");$("docLangHi").classList.remove("active");$("docMustTitle").textContent="He sagle gheun yaa";$("docIfTitle").textContent="Case nusar lagel tar";$("docCapText").textContent="ऐका — कागदपत्रे सांगत आहे";});
 $("docClose").addEventListener("click",closeDocs);
 $("docBackdrop").addEventListener("click",closeDocs);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDocs();});
@@ -1969,7 +2005,7 @@ setInterval(function(){updateOpen();renderLive();renderFormCards();},60000);
     <a class="wp-wa" href="https://wa.me/919356263841?text=Namaste%2C%20mujhe%20kaam%20karwana%20hai" target="_blank" rel="noopener">WhatsApp करा</a>
   </div>
 </div>
-<script src="assets/a1.js"></script><script src="assets/a2.js"></script><script src="assets/a3.js"></script><script src="assets/a4.js"></script><script src="assets/a5.js"></script><script src="assets/a6.js"></script><script src="assets/a7.js"></script><script src="assets/a8-1.js"></script><script src="assets/a8-2.js"></script><script src="assets/a8-3.js"></script><script src="assets/a8-4.js"></script><script src="assets/a8-5.js"></script><script src="assets/a9-1.js"></script><script src="assets/a9-2.js"></script><script src="assets/a10.js"></script><script src="assets/a11-1.js"></script><script src="assets/a11-2.js"></script><script src="assets/a11-3.js"></script><script>(function(){var A=window.__A||{};function fix(el,attr){var val=el.getAttribute(attr);if(val&&val.indexOf('#asset-')===0){var v=A[val.slice(7)];if(v)el.setAttribute(attr,v);}}document.querySelectorAll('[data-asset]').forEach(function(el){['src','poster','href','content','data-path'].forEach(function(a){fix(el,a);});if(el.tagName==='VIDEO')el.load();});})();</script><script>(function(){
+<script src="assets/a1.js"></script><script src="assets/a2.js"></script><script src="assets/a3.js"></script><script src="assets/a4.js"></script><script src="assets/a5.js"></script><script src="assets/a6.js"></script><script src="assets/a7.js"></script><script src="assets/a8-1.js"></script><script src="assets/a8-2.js"></script><script src="assets/a8-3.js"></script><script src="assets/a8-4.js"></script><script src="assets/a8-5.js"></script><script src="assets/a9-1.js"></script><script src="assets/a9-2.js"></script><script src="assets/a10.js"></script><script src="assets/a12-1.js"></script><script src="assets/a12-2.js"></script><script src="assets/a12-3.js"></script><script src="assets/a12-4.js"></script><script src="assets/a12-5.js"></script><script>(function(){var A=window.__A||{};function fix(el,attr){var val=el.getAttribute(attr);if(val&&val.indexOf('#asset-')===0){var v=A[val.slice(7)];if(v)el.setAttribute(attr,v);}}document.querySelectorAll('[data-asset]').forEach(function(el){['src','poster','href','content','data-path'].forEach(function(a){fix(el,a);});if(el.tagName==='VIDEO')el.load();});})();</script><script>(function(){
   var wp=document.getElementById('wp');if(!wp)return;
   var v=document.getElementById('wpVideo'),cap=document.getElementById('wpCap'),prog=document.getElementById('wpProg');
   var force=/[?&]welcome=1/.test(location.search);
