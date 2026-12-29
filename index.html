@@ -789,6 +789,26 @@ button,a,input,select{touch-action:manipulation}
 @media(max-width:700px){.doc-sheet{width:min(400px,92vw);height:min(84vh,680px);max-height:84vh;border-radius:20px}.doc-layout{padding:14px 14px 0;gap:10px}.doc-video-frame{width:min(176px,58vw);max-height:235px}.doc-head h3{font-size:1.18rem}.doc-body{font-size:.88rem}.doc-foot{padding-bottom:12px}}
 
 /* welcome mini player */
+/* premium popup animation + accuracy */
+.doc-backdrop{animation:docFade .35s ease both}
+.doc-sheet{animation:docIn .5s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
+.doc-modal.closing .doc-backdrop{animation:docFadeOut .22s ease both}
+.doc-modal.closing .doc-sheet{animation:docOut .22s cubic-bezier(.55,0,.55,.2) both}
+@keyframes docFade{from{opacity:0}to{opacity:1}}
+@keyframes docFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes docIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes docOut{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-47%) scale(.97)}}
+.doc-body{scroll-behavior:smooth}
+.doc-check li{transition:background .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.doc-check li.speaking{transform:translateX(3px)}
+#docVideo{opacity:0;transition:opacity .6s ease}
+#docVideo.ready{opacity:1}
+#docCapText{transition:opacity .25s ease,transform .25s ease;display:inline-block}
+#docCapText.cap-pop{animation:capPop .35s cubic-bezier(.22,1,.36,1)}
+@keyframes capPop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.doc-voice-btn{transition:transform .2s ease,background .2s ease}
+.doc-voice-btn:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.doc-sheet,.doc-backdrop,.doc-modal.closing .doc-sheet,.doc-modal.closing .doc-backdrop{animation:none}.doc-check li,#docVideo{transition:none}}
 .wp{position:fixed;right:18px;bottom:18px;z-index:95;width:248px;border-radius:24px;overflow:hidden;background:rgba(5,7,13,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 60px -18px rgba(5,7,13,.55),0 0 0 1px rgba(255,255,255,.14);color:#fff;transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,width .55s cubic-bezier(.22,1,.36,1)}
 .wp.show{transform:none;opacity:1;pointer-events:auto}
 .wp.hide{transform:translateY(24px) scale(.94);opacity:0;pointer-events:none}
@@ -1623,29 +1643,31 @@ function renderRates(){
 function docItems(list){return list.map(function(x){return '<li><label><input type="checkbox"><span>'+esc(x)+'</span></label></li>';}).join("");}
 
 var DOCVOICE={"PAN Card (New / Correction / Link)": "docvoice0", "Aadhaar Services & PVC Order": "docvoice1", "Caste / Domicile / Income Certificate": "docvoice2", "Passport Application & Slot": "docvoice3", "Voter ID & Ration Card": "docvoice4", "E-Shram · PF · Rozgar Nondni": "docvoice5", "Govt & Competitive Exam Forms": "docvoice6", "School & Scholarship Forms": "docvoice7", "B&W Xerox & Printout (A4)": "docvoice8", "Full Colour Printout (A4)": "docvoice9", "A3 Large Format Print": "docvoice10", "Document Scanning (PDF / JPG)": "docvoice11", "Hot Lamination (ID / A4)": "docvoice12", "Spiral Binding & Gazetted Copy Prep": "docvoice13", "Railway Ticket Booking": "docvoice14", "Flight Ticket Booking": "docvoice15", "Electricity Bill Payment": "docvoice16", "Money Transfer (DMT)": "docvoice17", "Mobile & DTH Recharge": "docvoice18", "Vehicle Insurance (Bike / Car)": "docvoice19", "Photo & Signature Resizing": "docvoice20", "English / Marathi Typing & Resume": "docvoice21", "Walk-In Internet & PC Use": "docvoice22", "Gazetted Officer Service Assistance": "docvoice23"};
-var DOCSYNC={"PAN Card (New / Correction / Link)": {"lazy": "assets/lazy-pan.js", "key": "pan", "segments": [[0, 2.82, -1, "नमस्कार! पैन कार्ड के लिए ये दस्तावेज़ लाइए।"], [3.07, 6.11, 0, "आधार कार्ड लाइए, नाम और जन्म तिथि सही हो।"], [6.36, 9.46, 1, "आधार से जुड़ा मोबाइल नंबर लाइए, ओटीपी के लिए।"], [9.71, 11.97, 2, "करेक्शन है तो पुराना पैन कार्ड लाइए।"], [12.22, 19.38, 3, "जन्म तिथि का प्रमाण, अगर आधार में पूरी तारीख नहीं है — दसवीं की मार्कशीट, जन्म प्रमाण पत्र या ड्राइविंग लाइसेंस।"], [19.63, 21.93, 4, "दो पासपोर्ट फोटो, अगर मांगे तो।"], [22.18, 24.79, -1, "आर्यन नेट कैफे चुनने के लिए धन्यवाद!"]]}, "B&W Xerox & Printout (A4)": {"lazy": "assets/lazy-print.js", "key": "print", "segments": [[0, 3.13, -1, "नमस्कार! ज़ेरॉक्स और प्रिंटआउट के लिए ये लाइए।"], [3.38, 7.53, 0, "ओरिजिनल दस्तावेज़ लाइए, या पीडीएफ और फोटो व्हाट्सएप पर भेजिए।"], [7.78, 9.88, 1, "कितनी कॉपी चाहिए, ये बता दीजिए।"], [10.13, 12.65, -1, "आर्यन नेट कैफे चुनने के लिए धन्यवाद!"]]}};
+var DOCSYNC={"PAN Card (New / Correction / Link)": {"lazy": "assets/lazy-pan.js", "key": "pan", "speak": 1, "segments": [[0, 2.9, -1, "नमस्कार! पैन कार्ड के लिए ये दस्तावेज़ लाइए।"], [2.9, 6.0, 0, "आधार कार्ड लाइए, नाम और जन्म तिथि सही हो।"], [6.0, 8.9, 1, "आधार से जुड़ा मोबाइल नंबर लाइए, ओटीपी के लिए।"], [8.9, 12.2, 2, "करेक्शन है तो पुराना पैन कार्ड लाइए।"], [12.2, 18.9, 3, "जन्म तिथि का प्रमाण, अगर आधार में पूरी तारीख नहीं है — दसवीं की मार्कशीट, जन्म प्रमाण पत्र या ड्राइविंग लाइसेंस।"], [19.0, 20.9, 4, "दो पासपोर्ट फोटो, अगर मांगे तो।"], [21.2, 24.1, -1, "आर्यन नेट कैफे चुनने के लिए धन्यवाद!"]]}, "B&W Xerox & Printout (A4)": {"lazy": "assets/lazy-print.js", "key": "print", "speak": 1, "segments": [[0, 3.3, -1, "नमस्कार! ज़ेरॉक्स और प्रिंटआउट के लिए ये लाइए।"], [3.3, 9.5, 0, "ओरिजिनल दस्तावेज़ लाइए, या पीडीएफ और फोटो व्हाट्सएप पर भेजिए।"], [9.5, 11.5, 1, "कितनी कॉपी चाहिए, ये बता दीजिए।"], [11.5, 13.0, -1, "आर्यन नेट कैफे चुनने के लिए धन्यवाद!"]]}};
 var docSyncName=null;
 var docLazyLoaded={};
 function loadDocLazy(cfg,cb){if((window.__LAZY||{})[cfg.key]){cb();return;}if(docLazyLoaded[cfg.key]){docLazyLoaded[cfg.key].push(cb);return;}docLazyLoaded[cfg.key]=[cb];var s=document.createElement("script");s.src=cfg.lazy;s.onload=function(){var q=docLazyLoaded[cfg.key]||[];docLazyLoaded[cfg.key]=null;q.forEach(function(f){f();});};s.onerror=function(){docLazyLoaded[cfg.key]=null;};document.head.appendChild(s);}
-function setDocVideo(name){var v=$("docVideo");if(!v)return;var cfg=DOCSYNC[name];if(!cfg){var c=(window.__A||{});if(c.presentervideo&&v.getAttribute("data-cur")!=="common"){v.setAttribute("data-cur","common");v.poster=c.presenterposter||"";v.src=c.presentervideo;v.load();}return;}
- loadDocLazy(cfg,function(){if(docSyncName!==name)return;var d=(window.__LAZY||{})[cfg.key];if(!d)return;if(v.getAttribute("data-cur")!==cfg.key){v.setAttribute("data-cur",cfg.key);v.poster=d.poster;v.src=d.video;v.load();}v.muted=true;var p=v.play();if(p)p.catch(function(){});});}
+function setDocVideo(name){var v=$("docVideo");if(!v)return;var cfg=DOCSYNC[name];if(!cfg){var c=(window.__A||{});if(c.presentervideo&&v.getAttribute("data-cur")!=="common"){v.setAttribute("data-cur","common");v.classList.remove("ready");v.poster=c.presenterposter||"";v.src=c.presentervideo;v.load();}v.muted=true;v.loop=true;return;}
+ loadDocLazy(cfg,function(){if(docSyncName!==name)return;var d=(window.__LAZY||{})[cfg.key];if(!d)return;if(v.getAttribute("data-cur")!==cfg.key){v.setAttribute("data-cur",cfg.key);v.classList.remove("ready");v.poster=d.poster;v.src=d.video;v.load();}v.muted=!cfg.speak;v.loop=!cfg.speak;if(cfg.speak){try{v.currentTime=0;}catch(e){}}var p=v.play();if(p)p.catch(function(){});});}
 var docAudio=new Audio(); docAudio.preload="auto";
 var docMuted=false;
 var docLastIdx=-1;
 function docHighlight(){
   var rows=document.querySelectorAll("#docMust li,#docIf li");
-  if(!rows.length||!docAudio.duration)return;
+  if(!rows.length)return;
   var cfg=docSyncName&&DOCSYNC[docSyncName];
+  var _v=$("docVideo"),_paused=cfg&&cfg.speak?(!_v||_v.paused):docAudio.paused;
   if(cfg){
-    var t=docAudio.currentTime,seg=null;
+    var t=cfg.speak?(_v?_v.currentTime:0):docAudio.currentTime,seg=null;
     for(var i=0;i<cfg.segments.length;i++){if(t>=cfg.segments[i][0]&&t<cfg.segments[i][1]+0.25){seg=cfg.segments[i];break;}}
     if(!seg)seg=cfg.segments[cfg.segments.length-1];
     var sidx=seg[2];
-    rows.forEach(function(li,i){li.classList.toggle("speaking",i===sidx&&!docAudio.paused);});
-    var cap=$("docCapText");if(cap&&cap.textContent!==seg[3])cap.textContent=seg[3];
-    if(sidx>=0&&sidx!==docLastIdx&&!docAudio.paused){docLastIdx=sidx;var row=rows[sidx],box=document.querySelector(".doc-body");if(row&&box){var r=row.getBoundingClientRect(),b=box.getBoundingClientRect();if(r.bottom>b.bottom-8){box.scrollTo({top:box.scrollTop+(r.bottom-b.bottom)+12,behavior:"smooth"});}else if(r.top<b.top+8){box.scrollTo({top:box.scrollTop+(r.top-b.top)-12,behavior:"smooth"});}}}
+    rows.forEach(function(li,i){li.classList.toggle("speaking",i===sidx&&!_paused);});
+    var cap=$("docCapText");if(cap&&cap.textContent!==seg[3]){cap.textContent=seg[3];cap.classList.remove("cap-pop");void cap.offsetWidth;cap.classList.add("cap-pop");}
+    if(sidx>=0&&sidx!==docLastIdx&&!_paused){docLastIdx=sidx;var row=rows[sidx],box=document.querySelector(".doc-body");if(row&&box){var r=row.getBoundingClientRect(),b=box.getBoundingClientRect();if(r.bottom>b.bottom-8){box.scrollTo({top:box.scrollTop+(r.bottom-b.bottom)+12,behavior:"smooth"});}else if(r.top<b.top+8){box.scrollTo({top:box.scrollTop+(r.top-b.top)-12,behavior:"smooth"});}}}
     return;
   }
+  if(!docAudio.duration)return;
   var idx=Math.min(rows.length-1,Math.floor((docAudio.currentTime/docAudio.duration)*rows.length));
   rows.forEach(function(li,i){li.classList.toggle("speaking",i===idx&&!docAudio.paused);});
   if(idx!==docLastIdx&&!docAudio.paused){
@@ -1663,11 +1685,14 @@ function docHighlight(){
 }
 docAudio.addEventListener("timeupdate",docHighlight);
 docAudio.addEventListener("ended",function(){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});var v=$("docVideo");if(v)v.pause();$("docVoiceBtn").textContent="▶";});
+(function(){var v=$("docVideo");if(!v)return;v.addEventListener("loadeddata",function(){v.classList.add("ready");});v.addEventListener("timeupdate",function(){var c=docSyncName&&DOCSYNC[docSyncName];if(c&&c.speak)docHighlight();});v.addEventListener("ended",function(){var c=docSyncName&&DOCSYNC[docSyncName];if(c&&c.speak){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});$("docVoiceBtn").textContent="▶";}});})();
 function startDocVoice(name){docLastIdx=-1;docSyncName=name;var _b=document.querySelector(".doc-body");if(_b)_b.scrollTop=0;
   var key=DOCVOICE[name],src=key&&(window.__A||{})[key];
   var v=$("docVideo");
+  var cfg=DOCSYNC[name];
   setDocVideo(name);
-  if(v){v.muted=true;var p=v.play();if(p)p.catch(function(){});}
+  if(cfg&&cfg.speak){docAudio.pause();$("docVoiceBtn").textContent="⏸";return;}
+  if(v){v.muted=true;v.loop=true;var p=v.play();if(p)p.catch(function(){});}
   if(!src)return;
   docAudio.src=src; docAudio.muted=docMuted;
   $("docVoiceBtn").textContent=docMuted?"🔇":"⏸";
@@ -1675,8 +1700,10 @@ function startDocVoice(name){docLastIdx=-1;docSyncName=name;var _b=document.quer
 }
 function stopDocVoice(){docAudio.pause();try{docAudio.currentTime=0;}catch(e){}var v=$("docVideo");if(v)v.pause();document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});}
 $("docVoiceBtn").addEventListener("click",function(){
-  if(docAudio.paused&&docAudio.src){docMuted=false;docAudio.muted=false;var v=$("docVideo");if(v)v.play();docAudio.play();this.textContent="⏸";}
-  else{docAudio.pause();var v2=$("docVideo");if(v2)v2.pause();this.textContent="▶";}
+  var cfg=docSyncName&&DOCSYNC[docSyncName],v=$("docVideo");
+  if(cfg&&cfg.speak&&v){if(v.paused){v.muted=false;v.play();this.textContent="⏸";}else{v.pause();this.textContent="▶";}return;}
+  if(docAudio.paused&&docAudio.src){docMuted=false;docAudio.muted=false;if(v)v.play();docAudio.play();this.textContent="⏸";}
+  else{docAudio.pause();if(v)v.pause();this.textContent="▶";}
 });
 function openDocs(name,price){
   var d=DOCS[name]; if(!d)return;
@@ -1699,7 +1726,7 @@ function openDocs(name,price){
   $("docCapText").textContent="सुनिए — दस्तावेज़ बता रही हूँ";
   $("docModal").hidden=false; $("docClose").focus(); startDocVoice(name);
 }
-function closeDocs(){$("docModal").hidden=true;stopDocVoice();}
+function closeDocs(){var m=$("docModal");if(m.hidden)return;stopDocVoice();m.classList.add("closing");setTimeout(function(){m.hidden=true;m.classList.remove("closing");},220);}
 $("docLangHi").addEventListener("click",function(){this.classList.add("active");$("docLangMr").classList.remove("active");$("docMustTitle").textContent="Ye sab lekar aao";$("docIfTitle").textContent="Case ke hisaab se";$("docCapText").textContent="सुनिए — दस्तावेज़ बता रही हूँ";});
 $("docLangMr").addEventListener("click",function(){this.classList.add("active");$("docLangHi").classList.remove("active");$("docMustTitle").textContent="He sagle gheun yaa";$("docIfTitle").textContent="Case nusar lagel tar";$("docCapText").textContent="ऐका — कागदपत्रे सांगत आहे";});
 $("docClose").addEventListener("click",closeDocs);
