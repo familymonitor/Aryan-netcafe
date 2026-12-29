@@ -747,6 +747,30 @@ button,a,input,select{touch-action:manipulation}
 .doc-close{z-index:3}
 @media(max-width:700px){.doc-layout{flex-direction:column;padding:18px 18px 0;gap:16px}.doc-video-col{flex:none}.doc-video-frame{aspect-ratio:3/4;max-height:320px;margin:0 auto;width:min(280px,80vw)}.doc-head h3{font-size:1.55rem}.doc-foot{padding-bottom:18px}}
 
+
+/* smaller premium speaking popup */
+.doc-sheet{width:min(800px,94vw);border-radius:24px;max-height:90vh;box-shadow:0 30px 70px -24px rgba(5,7,13,.45),0 0 0 1px rgba(15,23,42,.06)}
+.doc-layout{padding:20px 22px 0;gap:22px}
+.doc-video-col{flex:0 0 232px}
+.doc-video-frame{border-radius:18px;box-shadow:0 14px 32px -16px rgba(5,7,13,.5)}
+.doc-video-pill{top:10px;left:10px;font-size:.72rem;padding:.24rem .6rem}
+.doc-voice-btn{top:10px;right:10px;width:34px;height:34px;font-size:.78rem}
+.doc-video-cap{left:8px;right:8px;bottom:8px;border-radius:12px;padding:.45rem .6rem;font-size:.76rem}
+.doc-head .eyebrow{font-size:.7rem}
+.doc-lang{border-radius:10px}.doc-lang button{padding:.26rem .65rem;font-size:.85rem;border-radius:8px}
+.doc-head h3{font-size:1.55rem;margin:.35rem 0 .25rem;padding-bottom:.35rem}
+.doc-price{font-size:.92rem}
+.doc-body{padding:10px 0 4px;font-size:.94rem}
+.doc-group-title{margin:.7rem 0 .25rem;font-size:.95rem}
+.doc-badge{padding:.24rem .62rem;font-size:.66rem}
+.doc-check label{padding:.55rem .35rem .55rem 1.35rem;line-height:1.45}
+.doc-check input{width:17px;height:17px}
+.doc-tip{padding:.6rem .8rem;font-size:.86rem;border-radius:12px}
+.doc-note{font-size:.82rem}.doc-src{font-size:.8rem}
+.doc-foot{padding:12px 0 18px;gap:.6rem}
+.doc-foot .btn{padding:.72rem 1rem;font-size:.94rem;border-radius:999px}
+@media(max-width:700px){.doc-sheet{width:min(440px,94vw);border-radius:22px;max-height:92vh}.doc-layout{padding:16px 16px 0;gap:14px}.doc-video-frame{width:min(220px,72vw);max-height:293px}.doc-head h3{font-size:1.3rem}.doc-body{font-size:.9rem}.doc-foot{padding-bottom:16px}}
+
 /* welcome mini player */
 .wp{position:fixed;right:18px;bottom:18px;z-index:95;width:248px;border-radius:24px;overflow:hidden;background:rgba(5,7,13,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 60px -18px rgba(5,7,13,.55),0 0 0 1px rgba(255,255,255,.14);color:#fff;transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,width .55s cubic-bezier(.22,1,.36,1)}
 .wp.show{transform:none;opacity:1;pointer-events:auto}
@@ -1582,15 +1606,26 @@ function docItems(list){return list.map(function(x){return '<li><label><input ty
 var DOCVOICE={"PAN Card (New / Correction / Link)": "docvoice0", "Aadhaar Services & PVC Order": "docvoice1", "Caste / Domicile / Income Certificate": "docvoice2", "Passport Application & Slot": "docvoice3", "Voter ID & Ration Card": "docvoice4", "E-Shram · PF · Rozgar Nondni": "docvoice5", "Govt & Competitive Exam Forms": "docvoice6", "School & Scholarship Forms": "docvoice7", "B&W Xerox & Printout (A4)": "docvoice8", "Full Colour Printout (A4)": "docvoice9", "A3 Large Format Print": "docvoice10", "Document Scanning (PDF / JPG)": "docvoice11", "Hot Lamination (ID / A4)": "docvoice12", "Spiral Binding & Gazetted Copy Prep": "docvoice13", "Railway Ticket Booking": "docvoice14", "Flight Ticket Booking": "docvoice15", "Electricity Bill Payment": "docvoice16", "Money Transfer (DMT)": "docvoice17", "Mobile & DTH Recharge": "docvoice18", "Vehicle Insurance (Bike / Car)": "docvoice19", "Photo & Signature Resizing": "docvoice20", "English / Marathi Typing & Resume": "docvoice21", "Walk-In Internet & PC Use": "docvoice22", "Gazetted Officer Service Assistance": "docvoice23"};
 var docAudio=new Audio(); docAudio.preload="auto";
 var docMuted=false;
+var docLastIdx=-1;
 function docHighlight(){
   var rows=document.querySelectorAll("#docMust li,#docIf li");
   if(!rows.length||!docAudio.duration)return;
   var idx=Math.min(rows.length-1,Math.floor((docAudio.currentTime/docAudio.duration)*rows.length));
   rows.forEach(function(li,i){li.classList.toggle("speaking",i===idx&&!docAudio.paused);});
+  if(idx!==docLastIdx&&!docAudio.paused){
+    docLastIdx=idx;
+    var row=rows[idx],box=document.querySelector(".doc-body");
+    if(row&&box){
+      var r=row.getBoundingClientRect(),b=box.getBoundingClientRect();
+      if(r.top<b.top+8||r.bottom>b.bottom-8){
+        box.scrollTo({top:box.scrollTop+(r.top-b.top)-(b.height-r.height)/2,behavior:"smooth"});
+      }
+    }
+  }
 }
 docAudio.addEventListener("timeupdate",docHighlight);
 docAudio.addEventListener("ended",function(){document.querySelectorAll(".doc-check li.speaking").forEach(function(li){li.classList.remove("speaking");});var v=$("docVideo");if(v)v.pause();$("docVoiceBtn").textContent="▶";});
-function startDocVoice(name){
+function startDocVoice(name){docLastIdx=-1;var _b=document.querySelector(".doc-body");if(_b)_b.scrollTop=0;
   var key=DOCVOICE[name],src=key&&(window.__A||{})[key];
   var v=$("docVideo");
   if(v){v.muted=true;var p=v.play();if(p)p.catch(function(){});}
@@ -2005,7 +2040,7 @@ setInterval(function(){updateOpen();renderLive();renderFormCards();},60000);
     <a class="wp-wa" href="https://wa.me/919356263841?text=Namaste%2C%20mujhe%20kaam%20karwana%20hai" target="_blank" rel="noopener">WhatsApp करा</a>
   </div>
 </div>
-<script src="assets/a1.js"></script><script src="assets/a2.js"></script><script src="assets/a3.js"></script><script src="assets/a4.js"></script><script src="assets/a5.js"></script><script src="assets/a6.js"></script><script src="assets/a7.js"></script><script src="assets/a8-1.js"></script><script src="assets/a8-2.js"></script><script src="assets/a8-3.js"></script><script src="assets/a8-4.js"></script><script src="assets/a8-5.js"></script><script src="assets/a9-1.js"></script><script src="assets/a9-2.js"></script><script src="assets/a10.js"></script><script src="assets/a12-1.js"></script><script src="assets/a12-2.js"></script><script src="assets/a12-3.js"></script><script src="assets/a12-4.js"></script><script src="assets/a12-5.js"></script><script>(function(){var A=window.__A||{};function fix(el,attr){var val=el.getAttribute(attr);if(val&&val.indexOf('#asset-')===0){var v=A[val.slice(7)];if(v)el.setAttribute(attr,v);}}document.querySelectorAll('[data-asset]').forEach(function(el){['src','poster','href','content','data-path'].forEach(function(a){fix(el,a);});if(el.tagName==='VIDEO')el.load();});})();</script><script>(function(){
+<script src="assets/a1.js"></script><script src="assets/a2.js"></script><script src="assets/a3.js"></script><script src="assets/a4.js"></script><script src="assets/a5.js"></script><script src="assets/a6.js"></script><script src="assets/a7.js"></script><script src="assets/a8-1.js"></script><script src="assets/a8-2.js"></script><script src="assets/a8-3.js"></script><script src="assets/a8-4.js"></script><script src="assets/a8-5.js"></script><script src="assets/a9-1.js"></script><script src="assets/a9-2.js"></script><script src="assets/a10.js"></script><script src="assets/a12-1.js"></script><script src="assets/a12-2.js"></script><script src="assets/a12-3.js"></script><script src="assets/a12-4.js"></script><script src="assets/a12-5.js"></script><script src="assets/a12-6.js"></script><script>(function(){var A=window.__A||{};function fix(el,attr){var val=el.getAttribute(attr);if(val&&val.indexOf('#asset-')===0){var v=A[val.slice(7)];if(v)el.setAttribute(attr,v);}}document.querySelectorAll('[data-asset]').forEach(function(el){['src','poster','href','content','data-path'].forEach(function(a){fix(el,a);});if(el.tagName==='VIDEO')el.load();});})();</script><script>(function(){
   var wp=document.getElementById('wp');if(!wp)return;
   var v=document.getElementById('wpVideo'),cap=document.getElementById('wpCap'),prog=document.getElementById('wpProg');
   var force=/[?&]welcome=1/.test(location.search);
