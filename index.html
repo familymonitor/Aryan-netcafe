@@ -778,9 +778,8 @@ button,a,input,select{touch-action:manipulation}
       </div>
     </div>
     <figure class="film reveal in">
-      <video src="#asset-cf2c00dd01a1" data-asset="cf2c00dd01a1" poster="#asset-f0e0e8c0573a" data-asset="f0e0e8c0573a" muted loop playsinline preload="metadata" aria-label="Printer printing pages at the shop counter"></video>
+      <video src="#asset-cf2c00dd01a1" data-asset="cf2c00dd01a1" poster="#asset-f0e0e8c0573a" data-asset="f0e0e8c0573a" muted loop playsinline aria-label="Printer printing pages at the shop counter" autoplay preload="auto"></video>
       <figcaption class="film-cap"><span data-i18n="filmCap1">Print counter — Xerox ₹3/side se shuru</span><small data-i18n="filmCap2">PDF WhatsApp par bhejo, counter se pickup karo</small></figcaption>
-      <button type="button" class="film-toggle" aria-label="Pause video"></button>
     </figure>
   </div>
   <div class="wrap">
@@ -1023,9 +1022,8 @@ button,a,input,select{touch-action:manipulation}
       </article>
     </div>
     <figure class="film film-wide reveal">
-      <video src="#asset-e3968e5e58a6" data-asset="e3968e5e58a6" poster="#asset-21b6d5b5f6e8" data-asset="21b6d5b5f6e8" muted loop playsinline preload="none" aria-label="Printed pages being handed over at the counter"></video>
+      <video src="#asset-e3968e5e58a6" data-asset="e3968e5e58a6" poster="#asset-21b6d5b5f6e8" data-asset="21b6d5b5f6e8" muted loop playsinline aria-label="Printed pages being handed over at the counter" autoplay preload="auto"></video>
       <figcaption class="film-cap"><span data-i18n="filmCap3">Counter se pickup — payment UPI ya cash</span><small data-i18n="filmCap4">Khadgaon Rd · Shree Krishna Polyclinic ke bagal mein</small></figcaption>
-      <button type="button" class="film-toggle" aria-label="Play video"></button>
     </figure>
   </div>
 </section>
@@ -1087,7 +1085,7 @@ button,a,input,select{touch-action:manipulation}
           <div class="sc-actions"><a class="btn btn-peacock" href="#asset-5683315acbbd" data-asset="5683315acbbd" download="aryan-net-cafe-square.jpg" data-i18n="downloadBtn">Download</a><button type="button" class="btn btn-ghost share-file" data-path="#asset-5683315acbbd" data-asset="5683315acbbd" data-name="aryan-net-cafe-square.jpg" data-i18n="shareBtn">Share</button></div></div>
         </article>
         <article class="share-card">
-          <div class="sc-media"><video src="#asset-07f926a83855" data-asset="07f926a83855" poster="#asset-d581b567134c" data-asset="d581b567134c" controls playsinline preload="none" aria-label="Aryan Net Cafe share video"></video></div>
+          <div class="sc-media"><video src="#asset-07f926a83855" data-asset="07f926a83855" poster="#asset-d581b567134c" data-asset="d581b567134c" playsinline aria-label="Aryan Net Cafe share video" autoplay muted loop preload="auto"></video></div>
           <div class="sc-body"><h4 data-i18n="shareVideo">Share video</h4><p data-i18n="shareVideoD">Status par lagane ke liye chhota video — naye black-blue look mein.</p>
           <div class="sc-actions"><a class="btn btn-peacock" href="#asset-07f926a83855" data-asset="07f926a83855" download="aryan-net-cafe-video.mp4" data-i18n="downloadBtn">Download</a><button type="button" class="btn btn-ghost share-file" data-path="#asset-07f926a83855" data-asset="07f926a83855" data-name="aryan-net-cafe-video.mp4" data-i18n="shareBtn">Share</button></div></div>
         </article>
@@ -1812,26 +1810,17 @@ document.documentElement.classList.add("js");
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData=!!(navigator.connection&&navigator.connection.saveData);
   var canAuto=!reduce&&!saveData;
-  var playIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  var pauseIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  document.querySelectorAll(".film").forEach(function(fig){
-    var v=fig.querySelector("video"),btn=fig.querySelector(".film-toggle");
-    if(!v||!btn)return;
-    var userPaused=false,inView=false;
-    function paint(){btn.innerHTML=v.paused?playIcon:pauseIcon;btn.setAttribute("aria-label",v.paused?"Play video":"Pause video");}
-    function tryPlay(){if(canAuto&&!userPaused&&inView){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}
-    btn.addEventListener("click",function(){
-      if(v.paused){userPaused=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
-      else{userPaused=true;v.pause();}
-    });
-    v.addEventListener("play",paint);v.addEventListener("pause",paint);
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(es){es.forEach(function(e){
-        inView=e.isIntersecting;
-        if(inView)tryPlay();else if(!v.paused)v.pause();
-      });},{threshold:0.25}).observe(fig);
-    }else{inView=true;tryPlay();}
-    paint();
+  /* every video: always autoplay + loop, never stays paused */
+  document.querySelectorAll("video").forEach(function(v){
+    v.muted=true;v.loop=true;v.autoplay=true;v.setAttribute("playsinline","");
+    function go(){if(v.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}
+    v.addEventListener("pause",function(){setTimeout(go,50);});
+    v.addEventListener("ended",function(){v.currentTime=0;go();});
+    v.addEventListener("canplay",go);
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)go();});
+    window.addEventListener("pageshow",go);
+    setInterval(go,2000);
+    go();
   });
   /* gentle price count-up on the hero tiles */
   if(!reduce&&"requestAnimationFrame" in window){
