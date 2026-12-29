@@ -824,6 +824,15 @@ button,a,input,select{touch-action:manipulation}
 .doc-foot .btn{padding:.65rem .9rem;font-size:.9rem}
 @media(max-width:700px){.doc-sheet{width:min(400px,92vw);height:min(84vh,680px);max-height:84vh;border-radius:20px}.doc-layout{padding:14px 14px 0;gap:10px}.doc-video-frame{width:min(176px,58vw);max-height:235px}.doc-head h3{font-size:1.18rem}.doc-body{font-size:.88rem}.doc-foot{padding-bottom:12px}}
 
+
+/* T1 approved: transcript below video, proper ratio + accurate curved edges */
+.doc-video-col{display:flex;flex-direction:column}
+.doc-video-frame{width:100%;border-radius:18px}
+.doc-cap-below{position:static;width:100%;box-sizing:border-box;margin-top:10px;border-radius:18px;background:linear-gradient(135deg,#0b4fd6,#1e7bff);color:#fff;padding:.65rem .75rem;font-size:.82rem;line-height:1.45;font-weight:700;align-items:flex-start;max-height:132px;overflow-y:auto;scrollbar-width:thin;box-shadow:0 14px 32px -18px rgba(11,79,214,.65)}
+.doc-cap-below .doc-cap-play,.doc-cap-below .doc-wave{flex:none;margin-top:.12rem}
+.doc-cap-below #docCapText{flex:1;min-width:0;overflow-wrap:break-word}
+@media(max-width:700px){.doc-video-col{align-items:center}.doc-video-frame{width:min(176px,58vw)}.doc-cap-below{width:min(176px,58vw);margin-top:8px;border-radius:18px;font-size:.78rem;max-height:104px}}
+
 /* welcome mini player */
 /* premium popup animation + accuracy */
 .doc-backdrop{animation:docFade .35s ease both}
@@ -1307,7 +1316,7 @@ button,a,input,select{touch-action:manipulation}
 </nav>
 <div class="doc-modal" id="docModal" hidden><div class="doc-backdrop" id="docBackdrop"></div><div class="doc-sheet" role="dialog" aria-modal="true" aria-labelledby="docTitle">
 <button type="button" class="doc-close" id="docClose" aria-label="Band karo">×</button>
-<div class="doc-layout"><div class="doc-video-col"><div class="doc-video-frame"><video id="docVideo" data-presenter="1" src="#asset-presentervideo" data-asset="presentervideo" poster="#asset-presenterposter" muted loop playsinline preload="metadata"></video><span class="doc-video-pill">● वीडियो</span><button type="button" class="doc-voice-btn" id="docVoiceBtn" aria-label="Awaaz band ya chalu karo">⏸</button><div class="doc-video-cap"><span class="doc-cap-play">▶</span><span class="doc-wave"><i></i><i></i><i></i><i></i></span><span id="docCapText">सुनिए — दस्तावेज़ बता रही हूँ</span></div></div></div><div class="doc-main">
+<div class="doc-layout"><div class="doc-video-col"><div class="doc-video-frame"><video id="docVideo" data-presenter="1" src="#asset-presentervideo" data-asset="presentervideo" poster="#asset-presenterposter" muted loop playsinline preload="metadata"></video><span class="doc-video-pill">● वीडियो</span><button type="button" class="doc-voice-btn" id="docVoiceBtn" aria-label="Awaaz band ya chalu karo">⏸</button></div><div class="doc-video-cap doc-cap-below"><span class="doc-cap-play">▶</span><span class="doc-wave"><i></i><i></i><i></i><i></i></span><span id="docCapText">सुनिए — दस्तावेज़ बता रही हूँ</span></div></div><div class="doc-main">
 <div class="doc-head"><div class="doc-head-top"><p class="eyebrow">Documents checklist</p><div class="doc-lang"><button type="button" id="docLangHi" class="active">हिंदी</button><button type="button" id="docLangMr">मराठी</button></div></div><h3 id="docTitle"></h3><p class="doc-price" id="docPrice"></p></div>
 <div class="doc-body">
 <div class="doc-docs">
