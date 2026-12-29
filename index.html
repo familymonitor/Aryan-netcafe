@@ -699,6 +699,41 @@ button,a,input,select{touch-action:manipulation}
 .doc-foot{display:flex;gap:.7rem;padding:16px 26px;border-top:1px solid #e6eaf2;background:#fff}
 .doc-foot .btn{flex:1;text-align:center;justify-content:center}
 @media(max-width:560px){.doc-foot{flex-direction:column}.doc-head,.doc-body,.doc-foot{padding-left:18px;padding-right:18px}}
+/* welcome mini player */
+.wp{position:fixed;right:18px;bottom:18px;z-index:95;width:248px;border-radius:24px;overflow:hidden;background:rgba(5,7,13,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 60px -18px rgba(5,7,13,.55),0 0 0 1px rgba(255,255,255,.14);color:#fff;transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,width .55s cubic-bezier(.22,1,.36,1)}
+.wp.show{transform:none;opacity:1;pointer-events:auto}
+.wp.hide{transform:translateY(24px) scale(.94);opacity:0;pointer-events:none}
+.wp-vid{position:relative;border-radius:24px 24px 0 0;overflow:hidden;background:#000}
+.wp video{display:block;width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:24px 24px 0 0}
+.wp-sample{position:absolute;top:10px;left:10px;background:rgba(5,7,13,.72);color:#dbe7ff;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px}
+.wp-close{position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(5,7,13,.72);color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center;transition:transform .25s ease,background .25s ease}
+.wp-close:hover{background:rgba(5,7,13,.95);transform:scale(1.08)}
+.wp-play{position:absolute;inset:0;border:0;background:linear-gradient(180deg,transparent 45%,rgba(5,7,13,.72));color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:18px;transition:opacity .4s ease}
+.wp-play .ring{width:62px;height:62px;border-radius:50%;background:var(--peacock2,#0057ff);display:grid;place-items:center;font-size:1.35rem;box-shadow:0 14px 34px -10px rgba(0,87,255,.8);animation:wpPulse 1.8s ease-in-out infinite}
+@keyframes wpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.wp-play b{font-size:1.02rem}
+.wp.playing .wp-play{opacity:0;pointer-events:none}
+.wp-cap{padding:11px 14px 4px;font-size:.92rem;font-weight:650;line-height:1.45;min-height:2.7em}
+.wp-bar{height:4px;background:rgba(255,255,255,.18);border-radius:999px;margin:8px 14px 0;overflow:hidden}
+.wp-bar i{display:block;height:100%;width:0;background:var(--peacock2,#0057ff);border-radius:999px;transition:width .25s linear}
+.wp-row{display:flex;gap:8px;padding:12px 14px 14px;align-items:center}
+.wp-lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.wp-lang button{border:0;background:transparent;color:#c3cede;font-weight:700;font-size:.8rem;padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .3s ease,color .3s ease}
+.wp-lang button.on{background:#fff;color:#05070d}
+.wp-wa{flex:1;text-align:center;background:#128c4a;color:#fff;text-decoration:none;font-weight:750;font-size:.88rem;padding:10px 12px;border-radius:999px;transition:transform .25s ease,background .25s ease}
+.wp-wa:hover{background:#0e7a3f;transform:translateY(-1px)}
+.wp-pill{display:none}
+@media(max-width:760px){
+ .wp{right:12px;left:12px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:auto;border-radius:26px}
+ .wp:not(.expanded) .wp-vid,.wp:not(.expanded) .wp-cap,.wp:not(.expanded) .wp-bar,.wp:not(.expanded) .wp-row{display:none}
+ .wp-pill{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#fff;padding:10px 12px;cursor:pointer;text-align:left}
+ .wp-pill img{width:46px;height:46px;border-radius:16px;object-fit:cover;flex:0 0 46px}
+ .wp-pill b{display:block;font-size:.98rem}
+ .wp-pill span{display:block;color:#b6c2d9;font-size:.8rem;margin-top:2px}
+ .wp-pill .go{margin-left:auto;width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--peacock2,#0057ff);display:grid;place-items:center;font-size:1.05rem}
+ .wp.expanded .wp-pill{display:none}
+ .wp video{aspect-ratio:9/11}
+}
 </style>
 </head>
 <body>
@@ -1811,7 +1846,7 @@ document.documentElement.classList.add("js");
   var saveData=!!(navigator.connection&&navigator.connection.saveData);
   var canAuto=!reduce&&!saveData;
   /* every video: always autoplay + loop, never stays paused */
-  document.querySelectorAll("video").forEach(function(v){
+  document.querySelectorAll("video:not([data-welcome])").forEach(function(v){
     v.muted=true;v.loop=true;v.autoplay=true;v.setAttribute("playsinline","");
     function go(){if(v.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}
     v.addEventListener("pause",function(){setTimeout(go,50);});
@@ -1877,5 +1912,45 @@ renderStations();renderTabs();renderRates();calcQuote();applyLang("en");
 setInterval(function(){updateOpen();renderLive();renderFormCards();},60000);
 })();
 </script>
-<script src="assets/a1.js"></script><script src="assets/a2.js"></script><script src="assets/a3.js"></script><script src="assets/a4.js"></script><script src="assets/a5.js"></script><script src="assets/a6.js"></script><script src="assets/a7.js"></script><script src="assets/a8-1.js"></script><script src="assets/a8-2.js"></script><script src="assets/a8-3.js"></script><script src="assets/a8-4.js"></script><script src="assets/a8-5.js"></script><script>(function(){var A=window.__A||{};function fix(el,attr){var val=el.getAttribute(attr);if(val&&val.indexOf('#asset-')===0){var v=A[val.slice(7)];if(v)el.setAttribute(attr,v);}}document.querySelectorAll('[data-asset]').forEach(function(el){['src','poster','href','content','data-path'].forEach(function(a){fix(el,a);});if(el.tagName==='VIDEO')el.load();});})();</script></body>
+<div class="wp" id="wp" role="dialog" aria-label="Welcome video">
+  <button class="wp-pill" id="wpPill" type="button"><img src="#asset-welcomeposter" data-asset="welcomeposter" alt="" /><span style="flex:1"><b>नमस्कार! मालकांचे बोलणे ऐका</b><span>Welcome video · मराठी / हिंदी</span></span><span class="go">▶</span></button>
+  <div class="wp-vid">
+    <video id="wpVideo" data-welcome="1" src="#asset-welcomevideo" data-asset="welcomevideo" poster="#asset-welcomeposter" playsinline preload="metadata"></video>
+    <span class="wp-sample">SAMPLE VIDEO</span>
+    <button class="wp-close" id="wpClose" type="button" aria-label="Close">✕</button>
+    <button class="wp-play" id="wpPlay" type="button"><span class="ring">▶</span><b>नमस्कार! ऐका</b></button>
+  </div>
+  <div class="wp-cap" id="wpCap">आर्यन नेट कॅफेमध्ये आपले स्वागत आहे</div>
+  <div class="wp-bar"><i id="wpProg"></i></div>
+  <div class="wp-row">
+    <div class="wp-lang"><button type="button" id="wpMr" class="on">मराठी</button><button type="button" id="wpHi">हिंदी</button></div>
+    <a class="wp-wa" href="https://wa.me/919356263841?text=Namaste%2C%20mujhe%20kaam%20karwana%20hai" target="_blank" rel="noopener">WhatsApp करा</a>
+  </div>
+</div>
+<script src="assets/a1.js"></script><script src="assets/a2.js"></script><script src="assets/a3.js"></script><script src="assets/a4.js"></script><script src="assets/a5.js"></script><script src="assets/a6.js"></script><script src="assets/a7.js"></script><script src="assets/a8-1.js"></script><script src="assets/a8-2.js"></script><script src="assets/a8-3.js"></script><script src="assets/a8-4.js"></script><script src="assets/a8-5.js"></script><script src="assets/a9-1.js"></script><script src="assets/a9-2.js"></script><script>(function(){var A=window.__A||{};function fix(el,attr){var val=el.getAttribute(attr);if(val&&val.indexOf('#asset-')===0){var v=A[val.slice(7)];if(v)el.setAttribute(attr,v);}}document.querySelectorAll('[data-asset]').forEach(function(el){['src','poster','href','content','data-path'].forEach(function(a){fix(el,a);});if(el.tagName==='VIDEO')el.load();});})();</script><script>(function(){
+  var wp=document.getElementById('wp');if(!wp)return;
+  var v=document.getElementById('wpVideo'),cap=document.getElementById('wpCap'),prog=document.getElementById('wpProg');
+  var force=/[?&]welcome=1/.test(location.search);
+  try{var seen=+localStorage.getItem('wpSeen')||0;if(!force&&Date.now()-seen<7*24*3600*1000)return;}catch(e){}
+  var caps={mr:["नमस्कार! आर्यन नेट कॅफेमध्ये आपले स्वागत आहे","पॅन कार्ड, आधार, झेरॉक्स, प्रिंट","सगळी कामं इथे एकाच ठिकाणी होतात","खाली WhatsApp बटण दाबा!"],
+            hi:["नमस्ते! आर्यन नेट कैफे में आपका स्वागत है","पैन कार्ड, आधार, ज़ेरॉक्स, प्रिंट","सभी काम यहाँ एक ही जगह होते हैं","नीचे WhatsApp बटन दबाइए!"]};
+  var lang='mr';
+  function setLang(l){lang=l;document.getElementById('wpMr').classList.toggle('on',l==='mr');document.getElementById('wpHi').classList.toggle('on',l==='hi');tick();}
+  document.getElementById('wpMr').onclick=function(){setLang('mr');};
+  document.getElementById('wpHi').onclick=function(){setLang('hi');};
+  function tick(){var d=v.duration||1,k=v.currentTime/d;prog.style.width=(k*100)+'%';
+    var i=Math.min(caps[lang].length-1,Math.floor(k*caps[lang].length));cap.textContent=caps[lang][i];}
+  v.addEventListener('timeupdate',tick);
+  function play(){wp.classList.add('expanded');v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});
+    wp.classList.add('playing');}
+  document.getElementById('wpPlay').onclick=play;
+  document.getElementById('wpPill').onclick=play;
+  v.addEventListener('click',function(){if(v.paused){play();}else{v.pause();wp.classList.remove('playing');}});
+  function dismiss(){try{localStorage.setItem('wpSeen',Date.now());}catch(e){}
+    wp.classList.add('hide');wp.classList.remove('show');setTimeout(function(){wp.remove();},600);}
+  document.getElementById('wpClose').onclick=function(e){e.stopPropagation();v.pause();dismiss();};
+  v.addEventListener('ended',function(){setTimeout(dismiss,900);});
+  setTimeout(function(){wp.classList.add('show');},1200);
+})();</script>
+</body>
 </html>
